@@ -228,14 +228,16 @@ export function AdminChallengesPage() {
   return (
     <AppLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="card bg-gradient-to-r from-white/80 via-white/70 to-violet-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700 bg-violet-50/90 border border-violet-200/80 px-3 py-1 rounded-full mb-2 shadow-sm">
               <Settings2 className="w-3.5 h-3.5 text-violet-600" />
               Challenge Authoring Console
             </div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Assessment Challenges</h1>
-            <p className="text-sm text-slate-600 mt-1">
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 tracking-tight">
+              Assessment Challenges
+            </h1>
+            <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
               Manage published and draft coding challenges, hidden test suites, bug injection templates, and token budgets.
             </p>
           </div>
@@ -244,13 +246,55 @@ export function AdminChallengesPage() {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="btn-primary text-xs inline-flex items-center gap-1.5 self-start"
+              className="btn-primary text-xs inline-flex items-center gap-1.5 self-start sm:self-center shrink-0"
             >
               <Plus className="w-4 h-4" />
               New Challenge
             </button>
           )}
         </div>
+
+        {/* Admin Summary KPI Cards */}
+        {!loading && (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="card-hover p-4">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                <Code2 className="w-3.5 h-3.5 text-violet-500" />
+                Total Challenges
+              </div>
+              <div className="text-2xl font-display font-bold text-slate-900 tabular-nums mt-1">
+                {challenges.length}
+              </div>
+            </div>
+            <div className="card-hover p-4">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                Published Live
+              </div>
+              <div className="text-2xl font-display font-bold text-emerald-600 tabular-nums mt-1">
+                {challenges.filter((c) => c.is_published).length}
+              </div>
+            </div>
+            <div className="card-hover p-4">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                <FlaskConical className="w-3.5 h-3.5 text-indigo-500" />
+                Total Test Cases
+              </div>
+              <div className="text-2xl font-display font-bold text-slate-900 tabular-nums mt-1">
+                {challenges.reduce((acc, c) => acc + c.test_cases.length, 0)}
+              </div>
+            </div>
+            <div className="card-hover p-4">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                <Bug className="w-3.5 h-3.5 text-amber-500" />
+                Bug Templates
+              </div>
+              <div className="text-2xl font-display font-bold text-amber-600 tabular-nums mt-1">
+                {challenges.reduce((acc, c) => acc + c.bug_templates.length, 0)}
+              </div>
+            </div>
+          </div>
+        )}
 
         {error && (
           <div className="px-4 py-3 rounded-xl bg-red-50/90 border border-red-200 text-sm text-red-700">

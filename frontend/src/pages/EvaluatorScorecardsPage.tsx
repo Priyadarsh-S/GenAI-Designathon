@@ -97,14 +97,16 @@ export function EvaluatorScorecardsPage() {
     <AppLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="card bg-gradient-to-r from-white/80 via-white/70 to-indigo-50/40 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50/90 border border-indigo-200/80 px-3 py-1 rounded-full mb-2 shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
               Evaluator Review Console
             </div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Candidate Scorecards</h1>
-            <p className="text-sm text-slate-600 mt-1">
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 tracking-tight">
+              Candidate Scorecards
+            </h1>
+            <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
               Inspect explainable rubric scores, prompt revision trails, proctoring logs, and override final grades.
             </p>
           </div>

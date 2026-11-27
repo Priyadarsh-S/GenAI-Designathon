@@ -11,7 +11,11 @@ export default {
         danger: '#ef4444',
         muted: '#64748b',
       },
-      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+      fontFamily: {
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"Fira Code"', 'monospace'],
+      },
       backdropBlur: { glass: '20px' },
       boxShadow: {
         glass: '0 8px 32px rgba(99, 102, 241, 0.08)',

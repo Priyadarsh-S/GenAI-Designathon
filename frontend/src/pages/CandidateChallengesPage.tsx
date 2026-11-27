@@ -86,14 +86,16 @@ export function CandidateChallengesPage() {
     <AppLayout>
       <div className="space-y-6">
         {/* Hero Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="card bg-gradient-to-r from-white/80 via-white/70 to-emerald-50/40 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50/90 border border-indigo-200/80 px-3 py-1 rounded-full mb-2 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50/90 border border-emerald-200/80 px-3 py-1 rounded-full mb-2 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
               Candidate Assessment Lobby
             </div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Coding Challenges</h1>
-            <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 tracking-tight">
+              Coding Challenges
+            </h1>
+            <p className="text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">
               Select a challenge and language to enter the timed IDE workspace. You will be evaluated on
               solution correctness, prompt engineering efficiency, token budget discipline, and regression debugging.
             </p>
@@ -129,6 +131,50 @@ export function CandidateChallengesPage() {
             </div>
           </div>
         </div>
+
+        {/* Candidate Overview KPI Cards */}
+        {!loading && challenges.length > 0 && (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="card-hover p-4">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                <Code2 className="w-3.5 h-3.5 text-indigo-500" />
+                Available Challenges
+              </div>
+              <div className="text-2xl font-display font-bold text-slate-900 tabular-nums mt-1">
+                {challenges.length}
+              </div>
+            </div>
+            <div className="card-hover p-4">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                <Terminal className="w-3.5 h-3.5 text-emerald-500" />
+                Languages Supported
+              </div>
+              <div className="text-2xl font-display font-bold text-emerald-600 tabular-nums mt-1">
+                {new Set(challenges.flatMap((c) => c.supported_languages)).size}
+              </div>
+            </div>
+            <div className="card-hover p-4">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                <Cpu className="w-3.5 h-3.5 text-violet-500" />
+                Avg Token Budget
+              </div>
+              <div className="text-2xl font-display font-bold text-slate-900 tabular-nums mt-1">
+                {formatNumber(
+                  Math.round(challenges.reduce((acc, c) => acc + c.token_budget, 0) / challenges.length),
+                )}
+              </div>
+            </div>
+            <div className="card-hover p-4">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                <History className="w-3.5 h-3.5 text-amber-500" />
+                Recent Sessions
+              </div>
+              <div className="text-2xl font-display font-bold text-slate-900 tabular-nums mt-1">
+                {recentSessions.length}
+              </div>
+            </div>
+          </div>
+        )}
 
         {error && (
           <div className="px-4 py-3 rounded-xl bg-red-50/90 border border-red-200 text-sm text-red-700">

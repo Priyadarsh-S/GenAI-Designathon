@@ -78,13 +78,13 @@ export function AppLayout({ children, fullWidth = false }: AppLayoutProps) {
                 <Cpu className="w-4 h-4 text-white" />
               </div>
               <div className="leading-tight">
-                <div className="text-sm font-bold text-slate-900 tracking-tight flex items-center gap-1.5">
+                <div className="text-sm font-display font-bold text-slate-900 tracking-tight flex items-center gap-1.5">
                   AetherEval
                   <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-600 border border-indigo-200/80">
                     AI Studio
                   </span>
                 </div>
-                <div className="text-[11px] text-slate-500 hidden sm:block">
+                <div className="text-[11px] font-medium text-slate-500 hidden sm:block">
                   Coding & Prompt Efficiency Platform
                 </div>
               </div>

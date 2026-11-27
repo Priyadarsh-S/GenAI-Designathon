@@ -45,20 +45,20 @@ export function EvaluatorAnalyticsPage() {
   return (
     <AppLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="card bg-gradient-to-r from-white/80 via-white/70 to-indigo-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50/90 border border-indigo-200/80 px-3 py-1 rounded-full mb-2 shadow-sm">
               <BarChart3 className="w-3.5 h-3.5 text-indigo-500" />
               Cost & Prompt Efficiency Analytics
             </div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 tracking-tight">
               Token Economics & Cohort Comparison
             </h1>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
               Identify candidates who achieve maximum correctness and debugging precision with minimal token burn.
             </p>
           </div>
-          <Link to="/evaluator" className="btn-secondary text-xs inline-flex items-center gap-1.5 self-start">
+          <Link to="/evaluator" className="btn-secondary text-xs inline-flex items-center gap-1.5 self-start sm:self-center shrink-0">
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Scorecards
           </Link>

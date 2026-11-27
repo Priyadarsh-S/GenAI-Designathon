@@ -744,7 +744,7 @@ export function WorkspacePage() {
                 }}
                 options={{
                   readOnly: isReadOnly,
-                  fontFamily: "'JetBrains Mono', monospace",
+                  fontFamily: "'Fira Code', monospace",
                   fontSize: 13,
                   minimap: { enabled: false },
                   scrollBeyondLastLine: false,
