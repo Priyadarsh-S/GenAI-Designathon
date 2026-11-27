@@ -81,9 +81,9 @@ export function AuthPage() {
               <Cpu className="w-5 h-5 text-white" />
             </div>
             <div>
-              <span className="text-lg font-bold text-slate-900 tracking-tight">AetherEval</span>
+              <span className="text-lg font-bold text-slate-900 tracking-tight">HexaCode</span>
               <span className="ml-2 text-[11px] font-mono uppercase px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-600 border border-indigo-200/80">
-                Enterprise Assessment
+                Assessment Platform
               </span>
             </div>
           </div>
@@ -232,7 +232,7 @@ export function AuthPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="candidate@hirepro-demo.local"
+                    placeholder="candidate@SiruseriSittu.com"
                     className="input pl-9"
                   />
                 </div>
