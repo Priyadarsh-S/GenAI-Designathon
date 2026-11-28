@@ -1,0 +1,85 @@
+{
+  "slug": "ttl-lru-cache-simulator",
+  "title": "LRU Cache with Per-Key TTL",
+  "description": "Implement simulate_ttl_cache(capacity, operations) where operations is a list of commands: ['put', key, value, expire_at, now] or ['get', key, now]. Expired keys (expire_at <= now) must be treated as missing and evicted before capacity eviction. Return a list of outputs for every 'get' operation (value or -1).",
+  "difficulty": "hard",
+  "supported_languages": ["python"],
+  "entry_function": "simulate_ttl_cache",
+  "time_limit_minutes": 50,
+  "token_budget": 14000,
+  "starter_code": {
+    "python": "from collections import OrderedDict\n\ndef simulate_ttl_cache(capacity: int, operations: list[list]) -> list[int]:\n    return []\n"
+  },
+  "reference_solution": {
+    "python": "from collections import OrderedDict\n\ndef simulate_ttl_cache(capacity: int, operations: list[list]) -> list[int]:\n    cache = OrderedDict()\n    out = []\n\n    def purge_expired(now: int) -> None:\n        expired = [k for k, (_, exp) in cache.items() if exp <= now]\n        for k in expired:\n            del cache[k]\n\n    for op in operations:\n        if op[0] == \"put\":\n            _, key, val, exp, now = op\n            purge_expired(now)\n            if capacity <= 0:\n                continue\n            if key in cache:\n                cache.move_to_end(key)\n            elif len(cache) >= capacity:\n                cache.popitem(last=False)\n            cache[key] = (val, exp)\n        elif op[0] == \"get\":\n            _, key, now = op\n            purge_expired(now)\n            if key not in cache:\n                out.append(-1)\n            else:\n                cache.move_to_end(key)\n                out.append(cache[key][0])\n    return out\n"
+  },
+  "test_cases": [
+    {
+      "name": "basic_ttl_and_lru",
+      "visibility": "public",
+      "input_data": {
+        "args": [
+          2,
+          [
+            ["put", "a", 10, 5, 0],
+            ["put", "b", 20, 10, 1],
+            ["get", "a", 2],
+            ["put", "c", 30, 10, 3],
+            ["get", "b", 3],
+            ["get", "a", 5]
+          ]
+        ]
+      },
+      "expected_output": {"value": [10, -1, -1]},
+      "order_index": 0
+    },
+    {
+      "name": "expired_key_frees_capacity",
+      "visibility": "hidden",
+      "input_data": {
+        "args": [
+          1,
+          [
+            ["put", "x", 99, 4, 0],
+            ["put", "y", 42, 10, 4],
+            ["get", "x", 4],
+            ["get", "y", 5]
+          ]
+        ]
+      },
+      "expected_output": {"value": [-1, 42]},
+      "order_index": 1
+    }
+  ],
+  "bug_templates": [
+    {
+      "language": "python",
+      "title": "Evicting Most-Recently-Used Instead of Least-Recently-Used",
+      "description": "Cache pops the newest entry instead of the oldest LRU entry when full.",
+      "bug_type": "eviction_order",
+      "target_pattern": "cache.popitem(last=False)",
+      "replacement_code": "cache.popitem(last=True)",
+      "fallback_buggy_code": "from collections import OrderedDict\n\ndef simulate_ttl_cache(capacity: int, operations: list[list]) -> list[int]:\n    cache = OrderedDict()\n    out = []\n    for op in operations:\n        if op[0] == \"put\":\n            _, k, v, exp, now = op\n            for ek in [x for x, (_, e) in cache.items() if e <= now]:\n                del cache[ek]\n            if capacity > 0:\n                if k in cache:\n                    cache.move_to_end(k)\n                elif len(cache) >= capacity:\n                    cache.popitem(last=True)\n                cache[k] = (v, exp)\n        elif op[0] == \"get\":\n            _, k, now = op\n            for ek in [x for x, (_, e) in cache.items() if e <= now]:\n                del cache[ek]\n            if k not in cache:\n                out.append(-1)\n            else:\n                cache.move_to_end(k)\n                out.append(cache[k][0])\n    return out\n",
+      "expected_behavior_hint": "Check which end of OrderedDict is popped on eviction.",
+      "debug_test_cases": [
+        {
+          "name": "debug_lru_eviction_order",
+          "input_data": {
+            "args": [
+              2,
+              [
+                ["put", "a", 1, 100, 0],
+                ["put", "b", 2, 100, 1],
+                ["get", "a", 2],
+                ["put", "c", 3, 100, 3],
+                ["get", "a", 4],
+                ["get", "b", 4]
+              ]
+            ]
+          },
+          "expected_output": {"value": [1, 1, -1]}
+        }
+      ]
+    }
+  ]
+}

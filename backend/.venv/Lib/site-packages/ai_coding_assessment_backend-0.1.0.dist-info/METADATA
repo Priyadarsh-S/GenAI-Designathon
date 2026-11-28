@@ -1,0 +1,29 @@
+Metadata-Version: 2.4
+Name: ai-coding-assessment-backend
+Version: 0.1.0
+Summary: AI-Assisted Coding Challenge Assessment Platform Backend
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.32.0
+Requires-Dist: sqlalchemy[asyncio]>=2.0.35
+Requires-Dist: aiosqlite>=0.20.0
+Requires-Dist: pydantic[email]>=2.9.0
+Requires-Dist: pydantic-settings>=2.6.0
+Requires-Dist: pyjwt>=2.9.0
+Requires-Dist: openpyxl>=3.1.5
+Requires-Dist: httpx>=0.27.2
+Requires-Dist: alembic>=1.14.0
+Requires-Dist: python-multipart>=0.0.12
+Provides-Extra: ai
+Requires-Dist: google-genai>=0.8.0; extra == "ai"
+Requires-Dist: openai>=1.55.0; extra == "ai"
+Provides-Extra: prod
+Requires-Dist: asyncpg>=0.30.0; extra == "prod"
+Requires-Dist: redis>=5.2.0; extra == "prod"
+Requires-Dist: celery>=5.4.0; extra == "prod"
+Requires-Dist: docker>=7.1.0; extra == "prod"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.24.0; extra == "dev"
+Requires-Dist: ruff>=0.7.0; extra == "dev"

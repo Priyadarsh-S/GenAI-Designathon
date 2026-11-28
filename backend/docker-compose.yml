@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: assessment
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    env_file: .env.example
+    environment:
+      DATABASE_URL: postgresql+asyncpg://app:app@postgres:5432/assessment
+      REDIS_URL: redis://redis:6379/0
+      QUEUE_MODE: celery
+      SANDBOX_MODE: docker
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  worker:
+    build: .
+    command: celery -A app.workers.celery_app:celery_app worker --loglevel=info
+    env_file: .env.example
+    environment:
+      DATABASE_URL: postgresql+asyncpg://app:app@postgres:5432/assessment
+      REDIS_URL: redis://redis:6379/0
+      QUEUE_MODE: celery
+      SANDBOX_MODE: docker
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  pgdata:

@@ -1,0 +1,65 @@
+{
+  "slug": "order-book-matcher",
+  "title": "Limit Order Book Matcher",
+  "description": "Implement match_orders(orders) given a list of order dicts {'id': str, 'side': 'BUY'|'SELL', 'price': int, 'qty': int}. Match incoming orders against resting opposite-side orders using price-time priority and return a list of trades {'buy_id': str, 'sell_id': str, 'price': int, 'qty': int} executed at the resting order's price.",
+  "difficulty": "medium",
+  "supported_languages": ["python"],
+  "entry_function": "match_orders",
+  "time_limit_minutes": 45,
+  "token_budget": 12000,
+  "starter_code": {
+    "python": "def match_orders(orders: list[dict]) -> list[dict]:\n    return []\n"
+  },
+  "reference_solution": {
+    "python": "def match_orders(orders: list[dict]) -> list[dict]:\n    buys = []\n    sells = []\n    trades = []\n    for order in orders:\n        rem = int(order[\"qty\"])\n        side = order[\"side\"]\n        price = int(order[\"price\"])\n        oid = order[\"id\"]\n        if side == \"BUY\":\n            sells.sort(key=lambda s: (s[\"price\"], s[\"seq\"]))\n            for s in list(sells):\n                if rem == 0 or s[\"price\"] > price:\n                    break\n                fill = min(rem, s[\"qty\"])\n                trades.append({\"buy_id\": oid, \"sell_id\": s[\"id\"], \"price\": s[\"price\"], \"qty\": fill})\n                rem -= fill\n                s[\"qty\"] -= fill\n                if s[\"qty\"] == 0:\n                    sells.remove(s)\n            if rem > 0:\n                buys.append({\"id\": oid, \"price\": price, \"qty\": rem, \"seq\": len(buys) + len(sells) + len(trades)})\n        else:\n            buys.sort(key=lambda b: (-b[\"price\"], b[\"seq\"]))\n            for b in list(buys):\n                if rem == 0 or b[\"price\"] < price:\n                    break\n                fill = min(rem, b[\"qty\"])\n                trades.append({\"buy_id\": b[\"id\"], \"sell_id\": oid, \"price\": b[\"price\"], \"qty\": fill})\n                rem -= fill\n                b[\"qty\"] -= fill\n                if b[\"qty\"] == 0:\n                    buys.remove(b)\n            if rem > 0:\n                sells.append({\"id\": oid, \"price\": price, \"qty\": rem, \"seq\": len(buys) + len(sells) + len(trades)})\n    return trades\n"
+  },
+  "test_cases": [
+    {
+      "name": "partial_fill_at_resting_price",
+      "visibility": "public",
+      "input_data": {
+        "args": [
+          [
+            {"id": "s1", "side": "SELL", "price": 100, "qty": 5},
+            {"id": "b1", "side": "BUY", "price": 105, "qty": 3}
+          ]
+        ]
+      },
+      "expected_output": {"value": [{"buy_id": "b1", "sell_id": "s1", "price": 100, "qty": 3}]},
+      "order_index": 0
+    },
+    {
+      "name": "no_cross_no_trade",
+      "visibility": "hidden",
+      "input_data": {
+        "args": [
+          [
+            {"id": "s1", "side": "SELL", "price": 120, "qty": 2},
+            {"id": "b1", "side": "BUY", "price": 110, "qty": 2}
+          ]
+        ]
+      },
+      "expected_output": {"value": []},
+      "order_index": 1
+    }
+  ],
+  "bug_templates": [
+    {
+      "language": "python",
+      "title": "Trade Executes at Incoming Price Instead of Resting Price",
+      "description": "Matched trades record the taker's incoming price instead of the resting maker's price.",
+      "bug_type": "pricing_regression",
+      "target_pattern": "\"price\": s[\"price\"]",
+      "replacement_code": "\"price\": price",
+      "fallback_buggy_code": "def match_orders(orders: list[dict]) -> list[dict]:\n    buys, sells, trades = [], [], []\n    for order in orders:\n        rem, side, price, oid = int(order[\"qty\"]), order[\"side\"], int(order[\"price\"]), order[\"id\"]\n        if side == \"BUY\":\n            sells.sort(key=lambda s: (s[\"price\"], s[\"seq\"]))\n            for s in list(sells):\n                if rem == 0 or s[\"price\"] > price:\n                    break\n                fill = min(rem, s[\"qty\"])\n                trades.append({\"buy_id\": oid, \"sell_id\": s[\"id\"], \"price\": price, \"qty\": fill})\n                rem -= fill\n                s[\"qty\"] -= fill\n                if s[\"qty\"] == 0:\n                    sells.remove(s)\n            if rem > 0:\n                buys.append({\"id\": oid, \"price\": price, \"qty\": rem, \"seq\": len(buys)+len(sells)})\n        else:\n            buys.sort(key=lambda b: (-b[\"price\"], b[\"seq\"]))\n            for b in list(buys):\n                if rem == 0 or b[\"price\"] < price:\n                    break\n                fill = min(rem, b[\"qty\"])\n                trades.append({\"buy_id\": b[\"id\"], \"sell_id\": oid, \"price\": price, \"qty\": fill})\n                rem -= fill\n                b[\"qty\"] -= fill\n                if b[\"qty\"] == 0:\n                    buys.remove(b)\n            if rem > 0:\n                sells.append({\"id\": oid, \"price\": price, \"qty\": rem, \"seq\": len(buys)+len(sells)})\n    return trades\n",
+      "expected_behavior_hint": "Trades should always settle at the resting order's limit price.",
+      "debug_test_cases": [
+        {
+          "name": "debug_resting_price_settlement",
+          "input_data": {"args": [[{"id": "s1", "side": "SELL", "price": 100, "qty": 5}, {"id": "b1", "side": "BUY", "price": 105, "qty": 3}]]},
+          "expected_output": {"value": [{"buy_id": "b1", "sell_id": "s1", "price": 100, "qty": 3}]}
+        }
+      ]
+    }
+  ]
+}

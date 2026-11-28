@@ -1,0 +1,78 @@
+{
+  "slug": "sliding-window-rate-limiter",
+  "title": "Sliding Window Rate Limiter",
+  "description": "Implement evaluate_requests(limit, window_sec, timestamps) that takes an integer request limit, window size in seconds, and a sorted list of integer timestamps. Return a list of booleans indicating whether each request is allowed. A request at time t is allowed if fewer than `limit` prior accepted requests occurred in the interval (t - window_sec, t]. Requests exactly `window_sec` seconds earlier have expired and must NOT count against the current window.",
+  "difficulty": "medium",
+  "supported_languages": ["python", "javascript"],
+  "entry_function": "evaluate_requests",
+  "time_limit_minutes": 45,
+  "token_budget": 10000,
+  "starter_code": {
+    "python": "from collections import deque\n\ndef evaluate_requests(limit: int, window_sec: int, timestamps: list[int]) -> list[bool]:\n    # TODO: Implement sliding window rate limiter\n    return []\n",
+    "javascript": "function evaluate_requests(limit, windowSec, timestamps) {\n  return [];\n}\n"
+  },
+  "reference_solution": {
+    "python": "from collections import deque\n\ndef evaluate_requests(limit: int, window_sec: int, timestamps: list[int]) -> list[bool]:\n    if limit <= 0:\n        return [False] * len(timestamps)\n    window = deque()\n    decisions = []\n    for ts in timestamps:\n        cutoff = ts - window_sec\n        while window and window[0] <= cutoff:\n            window.popleft()\n        if len(window) < limit:\n            window.append(ts)\n            decisions.append(True)\n        else:\n            decisions.append(False)\n    return decisions\n"
+  },
+  "test_cases": [
+    {
+      "name": "basic_allow_and_throttle",
+      "visibility": "public",
+      "input_data": {"args": [2, 5, [1, 2, 3, 6, 7]]},
+      "expected_output": {"value": [true, true, false, true, true]},
+      "order_index": 0
+    },
+    {
+      "name": "exact_window_boundary_expires",
+      "visibility": "public",
+      "input_data": {"args": [1, 5, [0, 5, 10]]},
+      "expected_output": {"value": [true, true, true]},
+      "order_index": 1
+    },
+    {
+      "name": "empty_timestamps",
+      "visibility": "hidden",
+      "input_data": {"args": [3, 10, []]},
+      "expected_output": {"value": []},
+      "order_index": 2
+    },
+    {
+      "name": "zero_limit_blocks_all",
+      "visibility": "hidden",
+      "input_data": {"args": [0, 10, [1, 2, 3]]},
+      "expected_output": {"value": [false, false, false]},
+      "order_index": 3
+    },
+    {
+      "name": "burst_at_same_timestamp",
+      "visibility": "hidden",
+      "input_data": {"args": [3, 4, [10, 10, 10, 10, 14]]},
+      "expected_output": {"value": [true, true, true, false, true]},
+      "order_index": 4
+    }
+  ],
+  "bug_templates": [
+    {
+      "language": "python",
+      "title": "Off-by-one Window Expiration Boundary",
+      "description": "Requests arriving exactly `window_sec` seconds after an accepted request are erroneously treated as still inside the active window.",
+      "bug_type": "boundary_off_by_one",
+      "target_pattern": "while window and window[0] <= cutoff:",
+      "replacement_code": "while window and window[0] < cutoff:",
+      "fallback_buggy_code": "from collections import deque\n\ndef evaluate_requests(limit: int, window_sec: int, timestamps: list[int]) -> list[bool]:\n    if limit <= 0:\n        return [False] * len(timestamps)\n    window = deque()\n    decisions = []\n    for ts in timestamps:\n        cutoff = ts - window_sec\n        while window and window[0] < cutoff:\n            window.popleft()\n        if len(window) < limit:\n            window.append(ts)\n            decisions.append(True)\n        else:\n            decisions.append(False)\n    return decisions\n",
+      "expected_behavior_hint": "Check whether requests exactly at ts - window_sec are evicted.",
+      "debug_test_cases": [
+        {
+          "name": "debug_exact_expiry_at_5s",
+          "input_data": {"args": [1, 5, [0, 5, 10]]},
+          "expected_output": {"value": [true, true, true]}
+        },
+        {
+          "name": "debug_burst_expiry_at_4s",
+          "input_data": {"args": [2, 4, [1, 1, 5, 5]]},
+          "expected_output": {"value": [true, true, true, true]}
+        }
+      ]
+    }
+  ]
+}

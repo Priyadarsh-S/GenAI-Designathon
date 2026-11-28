@@ -1,0 +1,69 @@
+{
+  "slug": "error-spike-log-aggregator",
+  "title": "Service Error Spike Aggregator",
+  "description": "Implement aggregate_error_spikes(logs, threshold) given a list of log dicts ({'service': str, 'level': str, 'minute': int}) and an integer threshold. Return a sorted list of [service, minute] pairs where ERROR count (case-insensitive) for that service in that minute is >= threshold.",
+  "difficulty": "easy",
+  "supported_languages": ["python"],
+  "entry_function": "aggregate_error_spikes",
+  "time_limit_minutes": 35,
+  "token_budget": 9000,
+  "starter_code": {
+    "python": "def aggregate_error_spikes(logs: list[dict], threshold: int) -> list[list]:\n    return []\n"
+  },
+  "reference_solution": {
+    "python": "from collections import Counter\n\ndef aggregate_error_spikes(logs: list[dict], threshold: int) -> list[list]:\n    counts = Counter()\n    for entry in logs:\n        level = str(entry.get(\"level\", \"\")).upper()\n        if level == \"ERROR\":\n            svc = entry.get(\"service\", \"\")\n            minute = int(entry.get(\"minute\", 0))\n            counts[(svc, minute)] += 1\n    spikes = [[svc, minute] for (svc, minute), cnt in counts.items() if cnt >= threshold]\n    spikes.sort(key=lambda item: (item[0], item[1]))\n    return spikes\n"
+  },
+  "test_cases": [
+    {
+      "name": "single_service_spike",
+      "visibility": "public",
+      "input_data": {
+        "args": [
+          [
+            {"service": "auth", "level": "ERROR", "minute": 10},
+            {"service": "auth", "level": "error", "minute": 10},
+            {"service": "auth", "level": "INFO", "minute": 10},
+            {"service": "billing", "level": "ERROR", "minute": 10}
+          ],
+          2
+        ]
+      },
+      "expected_output": {"value": [["auth", 10]]},
+      "order_index": 0
+    },
+    {
+      "name": "sorted_multi_service",
+      "visibility": "hidden",
+      "input_data": {
+        "args": [
+          [
+            {"service": "payments", "level": "ERROR", "minute": 5},
+            {"service": "api", "level": "ERROR", "minute": 2}
+          ],
+          1
+        ]
+      },
+      "expected_output": {"value": [["api", 2], ["payments", 5]]},
+      "order_index": 1
+    }
+  ],
+  "bug_templates": [
+    {
+      "language": "python",
+      "title": "Threshold Strict Inequality Bug",
+      "description": "Spikes matching exact threshold are omitted because > is used instead of >=.",
+      "bug_type": "operator_error",
+      "target_pattern": "if cnt >= threshold",
+      "replacement_code": "if cnt > threshold",
+      "fallback_buggy_code": "from collections import Counter\n\ndef aggregate_error_spikes(logs: list[dict], threshold: int) -> list[list]:\n    counts = Counter()\n    for entry in logs:\n        if str(entry.get(\"level\", \"\")).upper() == \"ERROR\":\n            counts[(entry.get(\"service\", \"\"), int(entry.get(\"minute\", 0)))] += 1\n    spikes = [[s, m] for (s, m), c in counts.items() if c > threshold]\n    spikes.sort(key=lambda x: (x[0], x[1]))\n    return spikes\n",
+      "expected_behavior_hint": "Verify inclusive vs exclusive threshold comparison.",
+      "debug_test_cases": [
+        {
+          "name": "debug_exact_threshold_match",
+          "input_data": {"args": [[{"service": "auth", "level": "ERROR", "minute": 1}, {"service": "auth", "level": "ERROR", "minute": 1}], 2]},
+          "expected_output": {"value": [["auth", 1]]}
+        }
+      ]
+    }
+  ]
+}

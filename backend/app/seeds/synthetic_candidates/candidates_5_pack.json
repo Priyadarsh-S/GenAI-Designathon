@@ -1,0 +1,174 @@
+[
+  {
+    "email": "aarav.sharma@demo.hirepro",
+    "full_name": "Aarav Sharma",
+    "challenge_slug": "sliding-window-rate-limiter",
+    "language": "python",
+    "token_budget": 10000,
+    "revisions": [
+      {
+        "phase": "CODING",
+        "prompt_text": "Implement evaluate_requests(limit, window_sec, timestamps) in Python using collections.deque with O(1) amortized per request. Handle limit <= 0, empty timestamps, and expire timestamps <= ts - window_sec.",
+        "prompt_tokens": 210,
+        "completion_tokens": 180,
+        "saved_tokens": 420,
+        "efficiency_hints": ["Good prompt efficiency: concise request leveraging diff-based workspace context."]
+      },
+      {
+        "phase": "DEBUGGING",
+        "prompt_text": "Public test exact_window_boundary_expires failed after bug injection. Fix the boundary comparison <= cutoff in the deque eviction loop without changing other logic.",
+        "prompt_tokens": 165,
+        "completion_tokens": 120,
+        "saved_tokens": 680,
+        "efficiency_hints": ["Good prompt efficiency: concise request leveraging diff-based workspace context."]
+      }
+    ],
+    "runs": [
+      {"run_type": "submit", "passed_count": 5, "total_count": 5},
+      {"run_type": "debug", "passed_count": 2, "total_count": 2}
+    ],
+    "bug_injected": true,
+    "evaluator_notes": "Strong concise prompting, zero wasted context, surgical debug fix."
+  },
+  {
+    "email": "priya.nair@demo.hirepro",
+    "full_name": "Priya Nair",
+    "challenge_slug": "sliding-window-rate-limiter",
+    "language": "python",
+    "token_budget": 10000,
+    "revisions": [
+      {
+        "phase": "CODING",
+        "prompt_text": "Write rate limiter code for evaluate_requests.",
+        "prompt_tokens": 180,
+        "completion_tokens": 160,
+        "saved_tokens": 210,
+        "efficiency_hints": ["Include constraints and edge cases in your initial prompt to avoid extra turns."]
+      },
+      {
+        "phase": "CODING",
+        "prompt_text": "Test exact_window_boundary_expires and zero_limit_blocks_all failed. Update the window eviction condition to <= ts - window_sec and return [False]*len(timestamps) when limit <= 0.",
+        "prompt_tokens": 240,
+        "completion_tokens": 190,
+        "saved_tokens": 590,
+        "efficiency_hints": ["Good prompt efficiency: concise request leveraging diff-based workspace context."]
+      },
+      {
+        "phase": "DEBUGGING",
+        "prompt_text": "Fix the injected off-by-one boundary error at cutoff <= ts - window_sec.",
+        "prompt_tokens": 175,
+        "completion_tokens": 140,
+        "saved_tokens": 710,
+        "efficiency_hints": ["Good prompt efficiency: concise request leveraging diff-based workspace context."]
+      }
+    ],
+    "runs": [
+      {"run_type": "public", "passed_count": 1, "total_count": 2},
+      {"run_type": "submit", "passed_count": 5, "total_count": 5},
+      {"run_type": "debug", "passed_count": 2, "total_count": 2}
+    ],
+    "bug_injected": true,
+    "evaluator_notes": "Effective iterative prompt refinement based on test failure output."
+  },
+  {
+    "email": "rohan.mehta@demo.hirepro",
+    "full_name": "Rohan Mehta",
+    "challenge_slug": "sliding-window-rate-limiter",
+    "language": "python",
+    "token_budget": 10000,
+    "revisions": [
+      {
+        "phase": "CODING",
+        "prompt_text": "Implement evaluate_requests(limit, window_sec, timestamps) that takes an integer request limit, window size in seconds, and a sorted list of integer timestamps and please write clean Python code with comments and examples and edge cases and explain every line in detail so that I can verify everything works for all cases including empty lists and bursts and zero limits.",
+        "prompt_tokens": 1450,
+        "completion_tokens": 920,
+        "saved_tokens": 300,
+        "efficiency_hints": ["Prompt is verbose (>180 words). Use bulleted constraints instead of narrative prose."]
+      },
+      {
+        "phase": "CODING",
+        "prompt_text": "Implement evaluate_requests(limit, window_sec, timestamps) that takes an integer request limit, window size in seconds, and a sorted list of integer timestamps and please write clean Python code with comments and examples and edge cases and explain every line in detail.",
+        "prompt_tokens": 1620,
+        "completion_tokens": 890,
+        "saved_tokens": 410,
+        "efficiency_hints": ["This prompt closely repeats your previous turn. State only what changed."]
+      },
+      {
+        "phase": "DEBUGGING",
+        "prompt_text": "Fix the bug please make it work for all tests.",
+        "prompt_tokens": 1950,
+        "completion_tokens": 810,
+        "saved_tokens": 450,
+        "efficiency_hints": ["Include the failing test name or assertion message so the AI fixes it in 1 turn."]
+      }
+    ],
+    "runs": [
+      {"run_type": "submit", "passed_count": 4, "total_count": 5},
+      {"run_type": "debug", "passed_count": 1, "total_count": 2}
+    ],
+    "bug_injected": true,
+    "evaluator_notes": "Verbose & repetitive prompting drove high token burn (>76% budget) with partial debug fix."
+  },
+  {
+    "email": "sneha.iyer@demo.hirepro",
+    "full_name": "Sneha Iyer",
+    "challenge_slug": "sliding-window-rate-limiter",
+    "language": "python",
+    "token_budget": 10000,
+    "revisions": [
+      {
+        "phase": "CODING",
+        "prompt_text": "Write evaluate_requests(limit, window_sec, timestamps) using deque; handle empty input, limit<=0, and exact expiry at ts - window_sec in O(N) time.",
+        "prompt_tokens": 230,
+        "completion_tokens": 190,
+        "saved_tokens": 390,
+        "efficiency_hints": ["Good prompt efficiency: concise request leveraging diff-based workspace context."]
+      },
+      {
+        "phase": "DEBUGGING",
+        "prompt_text": "Debug test exact_window_boundary_expires failed with [True, False, True] instead of [True, True, True]. Change `< cutoff` to `<= cutoff`.",
+        "prompt_tokens": 190,
+        "completion_tokens": 130,
+        "saved_tokens": 640,
+        "efficiency_hints": ["Good prompt efficiency: concise request leveraging diff-based workspace context."]
+      }
+    ],
+    "runs": [
+      {"run_type": "submit", "passed_count": 5, "total_count": 5},
+      {"run_type": "debug", "passed_count": 2, "total_count": 2}
+    ],
+    "bug_injected": true,
+    "evaluator_notes": "Excellent diagnostic precision during bug debugging phase."
+  },
+  {
+    "email": "vikram.patel@demo.hirepro",
+    "full_name": "Vikram Patel",
+    "challenge_slug": "sliding-window-rate-limiter",
+    "language": "python",
+    "token_budget": 10000,
+    "revisions": [
+      {
+        "phase": "CODING",
+        "prompt_text": "Create function evaluate_requests for rate limiting.",
+        "prompt_tokens": 170,
+        "completion_tokens": 150,
+        "saved_tokens": 180,
+        "efficiency_hints": ["Specify constraints and edge cases in your prompt."]
+      },
+      {
+        "phase": "CODING",
+        "prompt_text": "Handle bursts at same timestamp and return boolean list matching input length.",
+        "prompt_tokens": 220,
+        "completion_tokens": 185,
+        "saved_tokens": 410,
+        "efficiency_hints": ["Good prompt efficiency: concise request leveraging diff-based workspace context."]
+      }
+    ],
+    "runs": [
+      {"run_type": "public", "passed_count": 1, "total_count": 2},
+      {"run_type": "submit", "passed_count": 3, "total_count": 5}
+    ],
+    "bug_injected": false,
+    "evaluator_notes": "Stopped before passing all initial tests; bug injection phase not reached."
+  }
+]
